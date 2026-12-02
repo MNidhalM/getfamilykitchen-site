@@ -1,0 +1,37 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "9AC23R7VR6.com.mnidhalmrad.familykitchen"
+        ],
+        "components": [
+          {
+            "/": "/join",
+            "comment": "Invitation dans une famille"
+          },
+          {
+            "/": "/join/",
+            "comment": "Invitation dans une famille"
+          },
+          {
+            "/": "/recipe",
+            "comment": "Recette envoyée par une autre famille"
+          },
+          {
+            "/": "/recipe/",
+            "comment": "Recette envoyée par une autre famille"
+          },
+          {
+            "/": "/auth",
+            "comment": "Lien de connexion reçu par e-mail"
+          },
+          {
+            "/": "/auth/",
+            "comment": "Lien de connexion reçu par e-mail"
+          }
+        ]
+      }
+    ]
+  }
+}
