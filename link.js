@@ -1,10 +1,9 @@
-// Pages de lien (7.22) : invitation, recette envoyée, connexion.
+// Pages de lien (7.22) : invitation et recette envoyée.
 // Avec l'app installée, iOS ouvre l'app sans afficher cette page (liens
 // universels). Sinon, la page montre le code et un bouton qui ouvre l'app.
 // Le code d'invitation ou d'envoi est après « # » : il n'est jamais envoyé
-// au serveur. Seul le lien de connexion arrive avec son code dans l'adresse
-// (« ?code= », choix de Supabase) : ce code ne sert qu'une fois, peu de temps,
-// et seulement sur l'iPhone qui l'a demandé. Aucun traceur, aucun cookie,
+// au serveur. La connexion se fait par un code à 6 chiffres reçu par e-mail
+// (7.24), sans page de lien. Aucun traceur, aucun cookie,
 // aucune requête vers un autre site.
 (function () {
   "use strict";
@@ -16,9 +15,6 @@
       recipeTitle: "Une recette pour vous",
       recipeIntro: "Une famille vous a envoyé une recette sur Family Kitchen. Voici son code :",
       recipeManual: "Si le bouton ne marche pas : dans l'app, touchez « Ajouter une recette », puis « Recette reçue », et tapez ce code.",
-      authTitle: "Connexion à Family Kitchen",
-      authIntro: "L'app va s'ouvrir pour terminer la connexion.",
-      authManual: "Si rien ne se passe, ouvrez ce lien sur l'iPhone où Family Kitchen est installée.",
       open: "Ouvrir dans Family Kitchen",
       noApp: "Pas encore l'app ? Family Kitchen arrive bientôt sur l'App Store pour iPhone et iPad.",
       broken: "Ce lien est incomplet. Demandez à la personne qui vous l'a envoyé de le partager à nouveau.",
@@ -31,9 +27,6 @@
       recipeTitle: "A recipe for you",
       recipeIntro: "A family sent you a recipe on Family Kitchen. Here is its code:",
       recipeManual: "If the button doesn't work: in the app, tap “Add a recipe”, then “Received recipe”, and type this code.",
-      authTitle: "Signing in to Family Kitchen",
-      authIntro: "The app will open to finish signing in.",
-      authManual: "If nothing happens, open this link on the iPhone where Family Kitchen is installed.",
       open: "Open in Family Kitchen",
       noApp: "Don't have the app yet? Family Kitchen is coming soon to the App Store for iPhone and iPad.",
       broken: "This link is incomplete. Ask the person who sent it to share it again.",
@@ -53,19 +46,6 @@
     document.getElementById("home").setAttribute("href", "/en/");
   }
   var open = document.getElementById("open");
-
-  if (kind === "auth") {
-    if (!location.search && !location.hash) {
-      document.getElementById("found").hidden = true;
-      document.getElementById("broken").hidden = false;
-      return;
-    }
-    // Supabase renvoie ici avec le code de connexion ; l'app le lit.
-    var target = "familykitchen://login-callback" + location.search + location.hash;
-    open.setAttribute("href", target);
-    window.location.replace(target);
-    return;
-  }
 
   var raw = "";
   try { raw = decodeURIComponent(location.hash.slice(1)); } catch (e) { raw = ""; }

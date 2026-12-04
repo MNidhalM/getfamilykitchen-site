@@ -21,14 +21,6 @@
           {
             "/": "/recipe/",
             "comment": "Recette envoyée par une autre famille"
-          },
-          {
-            "/": "/auth",
-            "comment": "Lien de connexion reçu par e-mail"
-          },
-          {
-            "/": "/auth/",
-            "comment": "Lien de connexion reçu par e-mail"
           }
         ]
       }
