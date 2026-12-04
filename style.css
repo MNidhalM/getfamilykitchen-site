@@ -1,33 +1,154 @@
+/* Family Kitchen · identité « Marmite » (docs/DESIGN_SYSTEM.md §0). */
+@font-face {
+  font-family: "Unbounded"; src: url("/fonts/Unbounded.woff2") format("woff2");
+  font-weight: 200 900; font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage Grotesque"; src: url("/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800; font-display: swap;
+}
 :root {
-  --bg: #FFF9EC; --surface: #FFFFFF; --text: #2A1E36; --muted: #5E5368;
-  --accent: #4B1F6F; --accent-text: #4B1F6F; --yellow: #FFB21E;
+  --bg: #FFF9EC; --surface: #FFFFFF; --text: #2A1638; --muted: #6E5E80;
+  --line: #2A1638; --plum: #4B1F6F; --on-plum: #FFF3E0; --accent-text: #4B1F6F;
+  --saffron: #FFB21E; --tomato: #F05A28; --focus: #4B1F6F;
+  --title: "Unbounded", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --body: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #1A1222; --surface: #2A1E36; --text: #F6F0FA; --muted: #C9BED3; --accent-text: #D7B8FF; }
+  :root {
+    --bg: #1A1222; --surface: #2A1E36; --text: #FFF3E0; --muted: #C3B4D6;
+    --line: #E9D9BF; --accent-text: #D7B8FF; --tomato: #FF7043; --focus: #FFB21E;
+  }
 }
 * { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--bg); color: var(--text);
-  font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font: 1.0625rem/1.55 var(--body);
 }
 main { max-width: 36rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
 header { display: flex; align-items: center; gap: .75rem; margin-bottom: 2rem; }
 header img { width: 3rem; height: 3rem; border-radius: .75rem; }
-header a { color: inherit; text-decoration: none; font-weight: 700; font-size: 1.25rem; }
+header a { color: inherit; text-decoration: none; font: 700 1.2rem/1.2 var(--title); }
+h1, h2, h3 { font-family: var(--title); letter-spacing: -.01em; }
 h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 1rem; }
-h2 { font-size: 1.2rem; margin: 2rem 0 .5rem; }
+h2 { font-size: 1.25rem; line-height: 1.25; margin: 2rem 0 .5rem; }
+h3 { font-size: 1.05rem; line-height: 1.3; margin: 0 0 .4rem; }
 p, li { color: var(--muted); }
 a { color: var(--accent-text); }
+a:focus-visible, summary:focus-visible, .steps-scroller:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .card { background: var(--surface); border-radius: 1rem; padding: 1.5rem; margin: 1.5rem 0; }
 .code {
   font: 700 2rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .15em;
   color: var(--text); text-align: center; margin: .5rem 0 1.25rem; user-select: all;
 }
 .button {
-  display: block; text-align: center; background: var(--accent); color: #fff;
+  display: block; text-align: center; background: var(--plum); color: #fff;
   font-weight: 600; text-decoration: none; padding: .9rem 1rem; border-radius: .9rem;
 }
 footer { margin-top: 3rem; font-size: .9rem; }
 footer a { margin-right: 1rem; }
 [hidden] { display: none !important; }
+
+/* ---------------------------------------------------------------- Accueil */
+.home main { max-width: 68rem; padding-top: 1.5rem; }
+.home header { justify-content: space-between; margin-bottom: 1rem; }
+.home header .brand { display: flex; align-items: center; gap: .75rem; }
+.lang { font-weight: 600; font-size: .95rem; }
+
+.hero { display: grid; gap: 2rem; align-items: center; padding: 1.5rem 0 3rem; }
+.hero h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.08; margin-bottom: 1.25rem; }
+.hero h1 em { font-style: normal; color: var(--tomato); }
+.hero .lede { font-size: 1.2rem; color: var(--text); max-width: 32rem; }
+.soon {
+  display: inline-flex; flex-direction: column; align-items: flex-start; gap: .1rem; margin-top: 1rem;
+  background: var(--text); color: var(--bg); border-radius: .9rem; padding: .75rem 1.2rem;
+  font-weight: 700;
+}
+.soon small { display: block; font-weight: 500; font-size: .8rem; opacity: .85; }
+.hero-note { font-size: .95rem; margin-top: .75rem; }
+
+/* Cadre d'iPhone autour d'une capture réelle de l'app. */
+.phone {
+  width: min(17rem, 72vw); aspect-ratio: 1206 / 2622; margin: 0 auto;
+  border-radius: 2.6rem; padding: .55rem; background: #0E0E10;
+  box-shadow: 0 .4rem 0 var(--line), 0 1.5rem 3rem rgb(42 22 56 / .22);
+}
+.phone img {
+  display: block; width: 100%; height: 100%; border-radius: 2.1rem; object-fit: cover; background: var(--bg);
+}
+.hero .phone { transform: rotate(2deg); }
+
+section { padding: 2.5rem 0; }
+section > h2 { font-size: clamp(1.5rem, 4vw, 2.2rem); margin: 0 0 1.5rem; }
+
+/* Trois besoins. */
+.needs { display: grid; gap: 1rem; }
+.need {
+  background: var(--surface); border: 2px solid var(--line); border-radius: 1.4rem;
+  box-shadow: 0 4px 0 var(--line); padding: 1.4rem;
+}
+.need .problem { font: 700 1.1rem/1.3 var(--title); color: var(--text); margin: 0 0 .6rem; }
+.need p { margin: 0; }
+.need .tag {
+  display: inline-block; background: var(--saffron); color: #2A1638; border-radius: 999px;
+  padding: .2rem .75rem; font-weight: 800; font-size: .8rem; margin-bottom: .8rem;
+}
+
+/* Démo en 4 étapes : on fait glisser sur iPhone, côte à côte sur grand écran.
+   Aucune animation automatique. */
+.steps {
+  display: grid; grid-auto-flow: column; grid-auto-columns: min(17.5rem, 78vw); gap: 1.25rem;
+  padding: .5rem .25rem 1.5rem; list-style: none; margin: 0;
+}
+.steps-scroller { overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 1rem; }
+.steps li { scroll-snap-align: center; display: grid; gap: 1rem; align-content: start; }
+.steps .phone { width: 100%; }
+.steps .num {
+  display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%;
+  background: var(--plum); color: #fff; font: 700 .95rem var(--title); margin-right: .5rem;
+}
+.steps h3 { display: flex; align-items: center; margin: 0; }
+.steps p { margin: 0; }
+.swipe-hint { font-size: .9rem; margin: .25rem 0 0; }
+
+/* Pour qui, vie privée. */
+.duo { display: grid; gap: 1rem; }
+.panel { background: var(--surface); border-radius: 1.4rem; padding: 1.5rem; }
+.panel.strong {
+  background: var(--plum); border: 2px solid var(--line); border-radius: 1.8rem 1.8rem 1.8rem .5rem;
+}
+.panel.strong h2, .panel.strong p, .panel.strong li { color: var(--on-plum); }
+.panel h2 { margin-top: 0; }
+.panel ul { padding-left: 1.2rem; margin: 0; }
+.panel li + li { margin-top: .4rem; }
+
+/* Questions fréquentes. */
+details {
+  background: var(--surface); border-radius: 1rem; padding: 1rem 1.25rem; margin-bottom: .75rem;
+}
+summary { cursor: pointer; font-weight: 700; color: var(--text); }
+details p { margin: .75rem 0 0; }
+
+.home footer {
+  display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center;
+  border-top: 2px solid var(--line); padding-top: 1.5rem;
+}
+.home footer a { margin: 0; }
+.home footer .fine { flex-basis: 100%; font-size: .85rem; margin: .5rem 0 0; }
+
+@media (min-width: 52rem) {
+  .hero { grid-template-columns: 1.15fr .85fr; padding: 3rem 0 4rem; }
+  .needs { grid-template-columns: repeat(3, 1fr); }
+  .steps { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); }
+  .steps-scroller { overflow: visible; }
+  .swipe-hint { display: none; }
+  .duo { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero .phone { transform: none; }
+}

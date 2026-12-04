@@ -4,31 +4,125 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Family Kitchen · Your family's recipes</title>
-<meta name="description" content="Keep your family recipes, plan meals and make the shopping list together.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Family Kitchen · What are we eating this week?</title>
+<meta name="description" content="Keep your family's recipes, choose the week's menu together and get the shopping list, shared with everyone.">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" href="/icon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" hreflang="fr" href="https://getfamilykitchen.com/"><link rel="alternate" hreflang="en" href="https://getfamilykitchen.com/en/">
 </head>
-<body>
+<body class="home">
 <main>
-<header><img src="/icon.png" alt=""><a href="/en/">Family Kitchen</a></header>
-<h1>Your family's recipes, this week's meals, the shopping list.</h1>
-<p>Family Kitchen is an app for iPhone and iPad that helps families cook together.</p>
-<div class="card">
-<h2>What the app does</h2>
+<header>
+<a class="brand" href="/en/"><img src="/icon.png" alt="">Family Kitchen</a>
+<a class="lang" href="/" hreflang="fr" lang="fr">Français</a>
+</header>
+
+<div class="hero">
+<div>
+<h1>What are we eating <em>this week?</em></h1>
+<p class="lede">Family Kitchen keeps your family's recipes, helps you choose together the meals for the coming days, up to two weeks, and prepares the shopping list.</p>
+<span class="soon" role="note">Coming soon to the App Store<small>for iPhone and iPad</small></span>
+<p class="hero-note">Free, with no ads.</p>
+</div>
+<div class="phone"><img src="/img/en/accueil.jpg" alt="The app's home screen: the menu vote in progress and recipes to discover." width="640" height="1391"></div>
+</div>
+
+<section aria-labelledby="needs">
+<h2 id="needs">What the app solves</h2>
+<div class="needs">
+<div class="need">
+<span class="tag">Recipes</span>
+<p class="problem">“Where's Grandma's recipe?”</p>
+<p>All your family's recipes in one place, with their photos and servings. Add one from a screenshot, a photo, a web page or a saved video: the app reads it, and you check it before saving.</p>
+</div>
+<div class="need">
+<span class="tag">The menu</span>
+<p class="problem">“What's for dinner?” every night</p>
+<p>Everyone suggests recipes, then everyone rates the suggested recipes. The app builds the menu for the coming days from the ratings, and you adjust it if needed.</p>
+</div>
+<div class="need">
+<span class="tag">Shopping</span>
+<p class="problem">The list left on the fridge</p>
+<p>The shopping list builds itself from the menu, sorted by aisle. It's shared: what one person ticks off at the store, everyone else sees.</p>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="demo">
+<h2 id="demo">How it works</h2>
+<div class="steps-scroller" role="region" aria-labelledby="demo" tabindex="0">
+<ol class="steps">
+<li>
+<div class="phone"><img src="/img/en/importer.jpg" alt="Adding a recipe: screenshot or photo, web page, pasted text or saved video." width="640" height="1391" loading="lazy"></div>
+<h3><span class="num" aria-hidden="true">1</span>Add your recipes</h3>
+<p>From a screenshot, a photo, a web page, text or a saved video.</p>
+</li>
+<li>
+<div class="phone"><img src="/img/en/verifier.jpg" alt="The recipe as read by the app: two guessed quantities are flagged for checking." width="640" height="1391" loading="lazy"></div>
+<h3><span class="num" aria-hidden="true">2</span>Check it</h3>
+<p>Guessed quantities are flagged. Nothing is saved without your OK.</p>
+</li>
+<li>
+<div class="phone"><img src="/img/en/voter.jpg" alt="The menu vote: everyone rates a recipe from 1 to 5." width="640" height="1391" loading="lazy"></div>
+<h3><span class="num" aria-hidden="true">3</span>Vote as a family</h3>
+<p>Everyone suggests and rates recipes. The menu is built from the favorites.</p>
+</li>
+<li>
+<div class="phone"><img src="/img/en/liste.jpg" alt="The shared shopping list, sorted by aisle." width="640" height="1391" loading="lazy"></div>
+<h3><span class="num" aria-hidden="true">4</span>Go shopping</h3>
+<p>The list is ready and shared with the whole family.</p>
+</li>
+</ol>
+</div>
+<p class="swipe-hint">Scroll to see all 4 steps.</p>
+</section>
+
+<section class="duo" aria-label="Who it's for, and your data">
+<div class="panel strong">
+<h2>For the whole family</h2>
 <ul>
-<li>Keep your family's recipes, with their photos and servings.</li>
-<li>Add a recipe from a photo, a screenshot or a link, then check it before saving.</li>
-<li>Discover recipes and receive some from other families.</li>
-<li>Choose together the meals for the next 7 or 14 days.</li>
-<li>Get the shopping list, shared with the whole family.</li>
+<li>Parents, grandparents, teens: everyone has a place, with or without an account.</li>
+<li>Children take part with a parent's permission.</li>
+<li>An app in English, French, Spanish, Italian and Arabic.</li>
 </ul>
 </div>
-<p>Family Kitchen is coming soon to the App Store.</p>
-<footer><a href="/en/contact/">Contact and help</a><a href="/" hreflang="fr" lang="fr">Français</a></footer>
+<div class="panel">
+<h2>Your data stays yours</h2>
+<ul>
+<li>No ads, no trackers.</li>
+<li>The AI reads a recipe only with your consent, and you check the recipe before saving it.</li>
+<li>You can export your recipes, download your data and delete your account from the app.</li>
+</ul>
+</div>
+</section>
+
+<section aria-labelledby="faq">
+<h2 id="faq">Frequently asked questions</h2>
+<details>
+<summary>Where can I add a recipe from?</summary>
+<p>From a screenshot, a photo or a scan (a cookbook, a handwritten card), a web page, pasted text, or a video saved on your iPhone. The app reads it and shows you the recipe so you can check it. Results depend on the source: you can always correct everything.</p>
+</details>
+<details>
+<summary>How much does it cost?</summary>
+<p>Family Kitchen is free. Reading recipes with AI is limited to 50 per month per family (20 per day).</p>
+</details>
+<details>
+<summary>Does everyone need an account?</summary>
+<p>No. One person creates the family with an account, then invites the others with a code or a link. You can join without an account.</p>
+</details>
+<details>
+<summary>Does it work on iPad?</summary>
+<p>Yes, on iPhone and iPad.</p>
+</details>
+</section>
+
+<footer>
+<a href="/en/contact/">Contact and help</a>
+<a href="/" hreflang="fr" lang="fr">Français</a>
+<p class="fine">Family Kitchen · <a href="mailto:contact@getfamilykitchen.com">contact@getfamilykitchen.com</a></p>
+</footer>
 </main>
 </body>
 </html>
